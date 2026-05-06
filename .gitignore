@@ -1,0 +1,22 @@
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+/out/
+/build/
+/bin/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

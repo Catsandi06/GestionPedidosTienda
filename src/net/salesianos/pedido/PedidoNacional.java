@@ -41,4 +41,14 @@ public class PedidoNacional extends Pedido {
         }
         return importeFinal;
     }
+
+    public boolean cambiarUrgencia() {
+        this.urgente = !this.urgente;
+        return this.urgente;
+    }
+
+    @Override
+    public String mostrarInfo() {
+        return "Codigo: " + getCodigo() + "\nPeso: " + peso + " kg\nUrgente: " + (urgente ? "Si" : "No") + "\nImporte final: " + calcularImporteFinal();
+    }
 }

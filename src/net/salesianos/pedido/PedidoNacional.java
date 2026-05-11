@@ -25,4 +25,20 @@ public class PedidoNacional extends Pedido {
     public void setUrgente(boolean urgente) {
         this.urgente = urgente;
     }
+
+    @Override
+    public double calcularImporteFinal() {
+        double importeFinal = getImporteBase();
+        if (peso <= 2) {
+            importeFinal += 5;
+        } else if (peso <= 10) {
+            importeFinal += 12;
+        } else {
+            importeFinal += 20;
+        }
+        if (urgente) {
+            importeFinal += 15;
+        }
+        return importeFinal;
+    }
 }

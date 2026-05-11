@@ -25,4 +25,20 @@ public class PedidoInternacional extends Pedido {
     public void setAduanas(boolean aduanas) {
         this.aduanas = aduanas;
     }
+
+    @Override
+    public double calcularImporteFinal() {
+        double importeFinal = getImporteBase();
+        importeFinal += 25;
+        if (aduanas) {
+            importeFinal += getImporteBase() * 0.12;
+        }
+        if ("Suiza".equals(paisDestino) || "Noruega".equals(paisDestino)) {
+            importeFinal += 18;
+        }
+        if (getImporteBase() > 200) {
+            importeFinal -= 10;
+        }
+        return importeFinal;
+    }
 }

@@ -41,4 +41,19 @@ public class PedidoInternacional extends Pedido {
         }
         return importeFinal;
     }
+
+    public boolean requiereRevisionAduanera() {
+        if (aduanas) {
+            return true;
+        }
+        if (!"Francia".equals(paisDestino) && !"Portugal".equals(paisDestino) && !"Italia".equals(paisDestino)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public String mostrarInfo() {
+        return "Cliente: " + getCliente() + "\nPais de destino: " + paisDestino + "\nAduanas: " + (aduanas ? "Si" : "No") + "\nImporte final: " + calcularImporteFinal();
+    }
 }

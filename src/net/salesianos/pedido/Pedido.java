@@ -40,4 +40,21 @@ public class Pedido {
     public static int getTotalPedidos() {
         return totalPedidos;
     }
+
+    public double calcularImporteFinal() {
+        return importeBase;
+    }
+
+    public boolean esPedidoValido() {
+        if (codigo == null || codigo.isEmpty()) {
+            return false;
+        }
+        if (cliente == null || cliente.isEmpty()) {
+            return false;
+        }
+        if (importeBase <= 0) {
+            return false;
+        }
+        return true;
+    }
 }

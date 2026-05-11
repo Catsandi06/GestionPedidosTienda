@@ -2,6 +2,7 @@ package net.salesianos;
 
 import net.salesianos.pedido.Pedido;
 import net.salesianos.pedido.PedidoNacional;
+import net.salesianos.pedido.PedidoInternacional;
 
 public class App {
     public static void main(String[] args) {
@@ -38,6 +39,25 @@ public class App {
         System.out.println();
 
         System.out.println("El pedido rapido es valido? " + pedidoRapido.esPedidoValido());
+        System.out.println();
+
+        System.out.println(Pedido.mostrarTotalPedidos());
+        System.out.println();
+
+        PedidoInternacional pedidoExterior = new PedidoInternacional("P", "Sara", 250, "Suiza", true);
+        System.out.println("--- Informacion de pedidoExterior ---");
+        System.out.println(pedidoExterior.mostrarInfo());
+        System.out.println();
+
+        System.out.println("Requiere revision aduanera? " + pedidoExterior.requiereRevisionAduanera());
+        System.out.println();
+
+        System.out.println("Aplicando descuento del 5%...");
+        pedidoExterior.aplicarDescuento(5);
+        System.out.println();
+
+        System.out.println("--- Informacion de pedidoExterior tras descuento ---");
+        System.out.println(pedidoExterior.mostrarInfo());
         System.out.println();
 
         System.out.println(Pedido.mostrarTotalPedidos());

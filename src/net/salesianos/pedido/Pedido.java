@@ -57,4 +57,20 @@ public class Pedido {
         }
         return true;
     }
+
+    public boolean aplicarDescuento(double porcentaje) {
+        if (porcentaje <= 0 || porcentaje >= 100) {
+            return false;
+        }
+        importeBase = importeBase * (1 - porcentaje / 100);
+        return true;
+    }
+
+    public String mostrarInfo() {
+        return "Codigo: " + codigo + "\nCliente: " + cliente + "\nImporte base: " + importeBase + "\nImporte final: " + calcularImporteFinal();
+    }
+
+    public static String mostrarTotalPedidos() {
+        return "Total de pedidos creados: " + totalPedidos;
+    }
 }
